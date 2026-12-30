@@ -1,6 +1,8 @@
 # Nyumba Check
 
-A local-first property condition passport for tenants and landlords, from move-in to move-out.
+A [local-first property condition passport](https://github.com/otienoryan786-lab/nyumba-check) for tenants and landlords, from move-in to move-out.
+
+Repository: [github.com/otienoryan786-lab/nyumba-check](https://github.com/otienoryan786-lab/nyumba-check)
 
 ## Features
 
@@ -21,6 +23,24 @@ Open `index.html` directly in a browser, or use VS Code Live Server:
 
 The app uses relative links for `style.css` and `app.js`, so it works from the project root. Cache-busting versions are included on these asset links to help Live Server load updates.
 
+### Clone the repository
+
+```bash
+git clone https://github.com/otienoryan786-lab/nyumba-check.git
+cd nyumba-check
+```
+
+Then open `index.html`, or start Live Server from VS Code.
+
+## Project structure
+
+```text
+index.html  — accessible application markup
+style.css   — responsive visual system and print styles
+app.js      — local storage, evidence, comparison, and export behavior
+README.md   — setup and usage documentation
+```
+
 If styling looks stale:
 
 1. Confirm the page is loading `style.css` from `http://127.0.0.1:5500/style.css`.
@@ -31,6 +51,16 @@ If styling looks stale:
 
 Nyumba Check stores its active record in the current browser's local storage. No account or server is required.
 
+The browser's storage quota may vary by device and browser. Large photo records can eventually fill available storage, so export a JSON backup regularly.
+
+## Privacy and limitations
+
+- Records remain on the device where they were created.
+- Records are not automatically shared between tenants and landlords.
+- Photo evidence and typed names do not provide legal signing or verification.
+- Exported JSON backups contain property and party details; store them securely.
+- No backend, account system, or cloud synchronization is currently provided.
+
 ## Current limits
 
-Data stays in the current browser and is not synced between devices or browsers. Export a JSON backup to keep a copy. Typed names identify reviewers; they are not legal signatures.# nyumba-check
+Data stays in the current browser and is not synced between devices or browsers. Export a JSON backup to keep a copy.# nyumba-check

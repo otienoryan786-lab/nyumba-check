@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d3d">
+  <meta name="description" content="Create a trusted, photo-backed move-in and move-out record for a rental property.">
+  <title>Nyumba Check — Property condition passport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nyumba Check home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>nyumba<span class="brand-accent">check</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span id="save-status" class="save-status" role="status">
+        <span class="status-dot"></span>
+        <span>Stored locally</span>
+      </span>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> The property condition passport</div>
+        <h1>Every room.<br><em>Every detail.</em></h1>
+        <p>Build a shared, photo-backed history of a rental property—from the day tenants move in until the day they move out.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#workspace">Create a record <span aria-hidden="true">→</span></a>
+          <button id="demo" class="button button-ghost" type="button">
+            <span class="play" aria-hidden="true">▶</span> Explore a live demo
+          </button>
+        </div>
+        <div class="trust-strip">
+          <span><b aria-hidden="true">✓</b> Local-first privacy</span>
+          <span><b aria-hidden="true">✓</b> Photo evidence</span>
+          <span><b aria-hidden="true">✓</b> Print-ready report</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Example property condition report">
+        <div class="visual-label">LIVE CONDITION RECORD</div>
+        <div class="property-card">
+          <div class="property-image">
+            <span class="property-tag">MOVE-IN COMPLETE</span>
+            <svg viewBox="0 0 420 220" role="img" aria-label="Illustration of a modern house">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#9fd5c9"/>
+                  <stop offset="1" stop-color="#dbe8d4"/>
+                </linearGradient>
+              </defs>
+              <rect width="420" height="220" fill="url(#sky)"/>
+              <circle cx="340" cy="48" r="24" fill="#f2c46d"/>
+              <path d="M0 177 Q90 145 170 174 T420 159 V220 H0Z" fill="#70a68e"/>
+              <path d="M95 112 L210 38 L325 112 V190 H95Z" fill="#f6efe2"/>
+              <path d="M70 112 L210 22 L350 112" fill="none" stroke="#123d3d" stroke-width="14" stroke-linejoin="round"/>
+              <rect x="180" y="127" width="58" height="63" rx="3" fill="#b37a50"/>
+              <rect x="118" y="124" width="42" height="38" rx="3" fill="#8fc5c2"/>
+              <rect x="260" y="124" width="42" height="38" rx="3" fill="#8fc5c2"/>
+              <path d="M75 190 H345" stroke="#123d3d" stroke-width="5"/>
+            </svg>
+          </div>
+          <div class="property-content">
+            <div>
+              <span class="overline">PROPERTY</span>
+              <strong id="hero-property">Add your first property</strong>
+            </div>
+            <span class="record-badge" id="hero-progress">0 / 0</span>
+          </div>
+          <div class="mini-progress"><span id="hero-progress-bar"></span></div>
+        </div>
+        <div class="floating-proof">
+          <div class="proof-icon" aria-hidden="true">◎</div>
+          <div><strong>Evidence, not arguments.</strong><span>Condition records stay on this device.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace" aria-labelledby="workspace-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow eyebrow-dark"><span></span> Your workspace</div>
+          <h2 id="workspace-title">Property record</h2>
+        </div>
+        <div class="heading-actions">
+          <button id="export" class="button button-secondary" type="button">Export backup</button>
+          <button id="print" class="button button-primary" type="button">Print report</button>
+        </div>
+      </div>
+
+      <div class="record-grid">
+        <aside class="record-sidebar">
+          <div class="panel property-panel">
+            <div class="panel-heading">
+              <span class="step-number">01</span>
+              <div><h3>Property details</h3><p>The basics</p></div>
+            </div>
+            <label>Property address
+              <input id="house" placeholder="e.g. Block B, House 4" autocomplete="street-address">
+            </label>
+            <label>Move-in date
+              <input id="date" type="date">
+            </label>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <span class="step-number">02</span>
+              <div><h3>People involved</h3><p>Review reference</p></div>
+            </div>
+            <label>Tenant’s name
+              <input id="tenant" placeholder="Full name" autocomplete="name">
+            </label>
+            <label>Landlord’s name
+              <input id="landlord" placeholder="Full name">
+            </label>
+            <p class="fine-print">Names identify reviewers; they are not legal signatures.</p>
+          </div>
+
+          <div class="progress-panel">
+            <div class="progress-top"><span>Record progress</span><strong id="sidebar-progress">0%</strong></div>
+            <div class="progress-track"><span id="sidebar-progress-bar"></span></div>
+            <p id="progress-caption">Add your first item to begin.</p>
+          </div>
+        </aside>
+
+        <div class="record-main">
+          <div class="workflow-tabs" role="tablist" aria-label="Record stage">
+            <button type="button" data-view="in" role="tab" aria-selected="true" aria-controls="record-content">
+              <span class="tab-number">01</span>
+              <span><strong>Move-in</strong><small>Capture the starting condition</small></span>
+            </button>
+            <button type="button" data-view="out" role="tab" aria-selected="false" aria-controls="record-content">
+              <span class="tab-number">02</span>
+              <span><strong>Move-out</strong><small>Compare and record changes</small></span>
+            </button>
+          </div>
+
+          <div id="record-content" role="tabpanel">
+            <form id="item-form" class="panel item-form">
+              <div class="form-heading">
+                <div>
+                  <h3>Add an inspection item</h3>
+                  <p>Document the condition while it is easy to see.</p>
+                </div>
+                <span class="stage-chip">MOVE-IN EVIDENCE</span>
+              </div>
+              <div class="form-grid">
+                <label>Room
+                  <select id="room">
+                    <option>Sitting room</option>
+                    <option>Kitchen</option>
+                    <option>Bedroom</option>
+                    <option>Bathroom</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label class="wide">Item
+                  <input id="item" required maxlength="80" placeholder="e.g. Kitchen sink">
+                </label>
+                <label>Starting condition
+                  <select id="condition">
+                    <option>Good</option>
+                    <option>Worn</option>
+                    <option>Damaged</option>
+                  </select>
+                </label>
+              </div>
+              <div class="upload-field">
+                <input id="photo" type="file" accept="image/*">
+                <label for="photo" class="upload-label">
+                  <span class="upload-icon" aria-hidden="true">＋</span>
+                  <span><strong id="photo-label">Add photo evidence</strong><small>Optional · JPG, PNG or HEIC · up to 10 MB</small></span>
+                </label>
+                <button id="remove-photo" class="text-button" type="button" hidden>Remove photo</button>
+              </div>
+              <button class="button button-primary submit-item" type="submit">Add to record <span aria-hidden="true">＋</span></button>
+            </form>
+
+            <div class="inventory-heading">
+              <div>
+                <h3>Inspection inventory</h3>
+                <p id="summary" aria-live="polite">No items yet.</p>
+              </div>
+              <span id="item-count" class="count-chip">0 items</span>
+            </div>
+            <div id="empty-state" class="empty-state">
+              <span class="empty-icon" aria-hidden="true">⌂</span>
+              <h3>Your record starts with one detail</h3>
+              <p>Add rooms and fixtures now, then compare their condition at move-out.</p>
+              <button id="empty-demo" class="text-button" type="button">Or explore the demo →</button>
+            </div>
+            <ul id="list" class="item-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <section class="review-strip">
+        <div>
+          <span class="overline">FINAL REVIEW</span>
+          <h3>Ready to share the record?</h3>
+          <p>Print or save a backup before handing the report to the other party.</p>
+        </div>
+        <div class="review-actions">
+          <button id="clear" class="button button-danger" type="button">Start a new record</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true">N</span><strong>nyumba<span>check</span></strong></div>
+    <p>Built for clarity between tenants and landlords.</p>
+    <small>Data stays in this browser. Export a backup for safekeeping.</small>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="photo-dialog">
+    <button id="close-photo" class="icon-button dialog-close" type="button" aria-label="Close photo">×</button>
+    <img id="dialog-image" alt="">
+  </dialog>
+
+  <script src="./app.js?v=3"></script>
+</body>
+</html>
